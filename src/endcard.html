@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>血糖探案 · 扫码开始探案（片尾卡）</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@500;700;900&family=Noto+Sans+SC:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#1e1711;--ink-2:#3d2f22;--ink-3:#6b553c;
+    --paper:#e8d6b3;--paper-hi:#f3e8d2;--paper-lo:#d6bf96;
+    --red:#a13023;--red-deep:#7e2118;--green:#40593e;--green-deep:#2f4430;
+    --cream:#f7ecd6;--desk:#11140f;
+    --serif:'Noto Serif SC','Songti SC','SimSun',serif;
+    --sans:'Noto Sans SC','Microsoft YaHei',sans-serif;
+    --mono:ui-monospace,'Consolas',monospace;
+    --noise:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.82' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)' opacity='.28'/%3E%3C/svg%3E");
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0;width:1920px;height:1080px;overflow:hidden}
+  body{
+    background-color:var(--desk);
+    background-image:
+      radial-gradient(ellipse at 50% -10%,rgba(196,153,85,.24),transparent 55%),
+      repeating-linear-gradient(90deg,rgba(255,240,210,.022) 0 1px,transparent 1px 11px),
+      linear-gradient(180deg,#171c16 0%,#13110d 48%,#1e1710 100%);
+    font-family:var(--sans);color:var(--paper-hi);
+    display:grid;place-items:center;position:relative;
+  }
+  body::before{content:"";position:absolute;inset:0;background-image:var(--noise);background-size:180px 180px;opacity:.32;mix-blend-mode:overlay;pointer-events:none}
+  body::after{content:"";position:absolute;inset:0;box-shadow:inset 0 0 200px 48px rgba(0,0,0,.55);pointer-events:none}
+  .card{
+    position:relative;z-index:1;width:1824px;height:984px;
+    padding:38px 48px 30px;display:flex;flex-direction:column;
+    color:var(--ink);
+    background-color:var(--paper);
+    background-image:
+      var(--noise),
+      radial-gradient(ellipse at 22% 4%,rgba(255,247,229,.62),transparent 50%),
+      radial-gradient(ellipse at 88% 100%,rgba(103,71,35,.14),transparent 55%);
+    background-size:180px 180px,auto,auto;background-blend-mode:multiply,normal,normal;
+    border:2px solid #24180f;
+    box-shadow:0 2px 0 #0c0a08,0 26px 60px rgba(0,0,0,.55),0 0 0 6px rgba(8,6,4,.18);
+    outline:1px solid rgba(51,35,20,.36);outline-offset:-10px;
+  }
+  .card::after{content:"";position:absolute;z-index:-1;left:10px;right:10px;bottom:-9px;height:9px;background:#c7ab7d;border:1px solid #2a1d12;border-top:0}
+  .meta{
+    display:flex;align-items:center;justify-content:space-between;gap:16px;flex:none;
+    padding-bottom:11px;margin-bottom:20px;border-bottom:3px double var(--ink);
+    font-weight:700;font-size:16px;letter-spacing:.12em;color:var(--ink-2);
+  }
+  .meta-code{font-family:var(--mono);font-weight:700;color:var(--red);letter-spacing:.08em}
+  .meta-series{font-family:var(--serif);font-size:21px;font-weight:700;letter-spacing:.06em;color:var(--ink)}
+  .meta-series i{font-style:normal;color:var(--red);padding:0 6px}
+  .meta-mode{font-family:var(--mono);font-weight:500;letter-spacing:.05em;color:var(--ink-3)}
+  .grid{display:grid;grid-template-columns:minmax(0,1fr) 500px;gap:50px;flex:none;min-height:0}
+  .left{min-width:0}
+  .poster{margin:0;border:3px solid var(--ink);background:#1a1611;box-shadow:8px 9px 0 rgba(29,23,18,.24);overflow:hidden}
+  .poster img{display:block;width:100%;height:auto}
+  .copy{padding-top:17px}
+  .eyebrow{display:flex;align-items:center;gap:11px;margin:0 0 10px;font-size:16px;font-weight:800;line-height:1.3;letter-spacing:.18em;color:var(--red)}
+  .eyebrow::before{content:"";width:26px;height:3px;flex:none;background:currentColor}
+  .copy h1{margin:0 0 15px;font-family:var(--serif);font-weight:900;font-size:53px;line-height:1.24;letter-spacing:.01em;color:var(--ink)}
+  .red{color:var(--red)}.green{color:var(--green)}
+  .legend{display:flex;align-items:center;gap:28px;flex-wrap:wrap;font-size:20px;font-weight:700;letter-spacing:.04em;color:var(--ink-2)}
+  .legend span{display:inline-flex;align-items:center;gap:9px}
+  .dot{display:inline-block;width:13px;height:13px;border-radius:50%;background:var(--green)}
+  .dot--bad{background:var(--red)}
+  .legend .legend-note{font-family:var(--mono);font-size:14px;font-weight:500;letter-spacing:.02em;color:var(--ink-3);margin-left:4px}
+  .right{
+    border-left:2px solid rgba(41,28,15,.32);padding:6px 0 0 48px;
+    display:flex;flex-direction:column;align-items:flex-start;
+  }
+  .right .eyebrow{margin-bottom:16px}
+  .qr{
+    width:356px;height:356px;padding:15px;background:#f5ead4;border:2.5px solid var(--ink);
+    box-shadow:7px 7px 0 var(--ink);margin:0 0 26px;
+  }
+  .qr img{display:block;width:100%;height:100%;image-rendering:pixelated}
+  .right h2{margin:0 0 10px;font-family:var(--serif);font-weight:900;font-size:47px;line-height:1.25;letter-spacing:.02em;color:var(--ink)}
+  .right .sub{margin:0 0 16px;font-family:var(--serif);font-size:22px;line-height:1.75;color:var(--ink-2)}
+  .right .url{margin:0;font-family:var(--mono);font-size:16px;letter-spacing:.01em;color:var(--ink-3)}
+  .foot{
+    display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap;
+    margin-top:auto;padding-top:14px;border-top:1px solid rgba(41,28,15,.32);
+    font-size:18px;line-height:1.6;color:var(--ink-3);
+  }
+  .foot-line{font-family:var(--serif);font-size:21px;color:var(--ink-2)}
+  .foot-line strong{font-weight:900;color:var(--ink)}
+  .foot-meta{font-size:16px;letter-spacing:.02em}
+</style>
+</head>
+<body>
+<main class="card">
+  <header class="meta">
+    <span class="meta-code">CASE FILE / 01</span>
+    <span class="meta-series">慢性病探案 <i>·</i> 糖尿病日常误区</span>
+    <span class="meta-mode">30 秒互动篇</span>
+  </header>
+  <div class="grid">
+    <section class="left">
+      <figure class="poster">
+        <img src="../assets/poster-crop.jpg" alt="">
+      </figure>
+      <div class="copy">
+        <p class="eyebrow">探案简报</p>
+        <h1>只敲<span class="red">快糖刺客</span>，<br>别误伤<span class="green">稳糖帮手</span>。</h1>
+        <div class="legend">
+          <span><i class="dot dot--bad"></i>敲 甜品 · 糖果</span>
+          <span><i class="dot dot--good"></i>放 蔬菜 · 水果 · 医生</span>
+          <span class="legend-note">敲错要答题 · 计时暂停</span>
+        </div>
+      </div>
+    </section>
+    <aside class="right">
+      <p class="eyebrow">手机扫码 · 30 秒一局</p>
+      <div class="qr"><img src="../assets/qr-game.png" alt=""></div>
+      <h2>扫码开始探案</h2>
+      <p class="sub">把甜品糖果敲掉，放过蔬菜、水果和医生。<br>敲错就答一题，答题不占时。</p>
+      <p class="url">herrzily.github.io/sugar-detective</p>
+    </aside>
+  </div>
+  <footer class="foot">
+    <span class="foot-line"><strong>高血糖的人，也会低血糖。</strong> 先分清，再出手。</span>
+    <span class="foot-meta">慢性病探案 · 糖尿病日常误区　｜　科普不替代诊疗，用药请遵医嘱</span>
+  </footer>
+</main>
+</body>
+</html>

@@ -1,0 +1,352 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>血糖探案｜高血糖居民怎么会诱发低血糖？</title>
+<meta name="description" content="30 秒打地鼠式科普小游戏：敲甜品糖果，放过蔬菜、水果和医生；敲错触发糖尿病低血糖答题。">
+<meta name="theme-color" content="#17130f">
+<meta property="og:title" content="血糖探案｜30 秒揪出快糖刺客">
+<meta property="og:description" content="高血糖居民怎么会诱发低血糖？敲中甜品糖果，别误伤蔬菜、水果和医生。敲错要答题。">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://herrzily.github.io/sugar-detective/">
+<meta property="og:image" content="https://herrzily.github.io/sugar-detective/endcard-1280x720.png">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='6' fill='%23a02f24'/%3E%3Ctext x='32' y='46' font-family='serif' font-size='40' font-weight='900' text-anchor='middle' fill='%23f4e7cf'%3E探%3C/text%3E%3C/svg%3E">
+<!--__FONTS__-->
+<style>
+/*__STYLES__*/
+</style>
+</head>
+<body data-view="home" data-sound="on">
+<svg class="svg-defs" width="0" height="0" aria-hidden="true" focusable="false">
+  <defs>
+    <pattern id="dotInk" width="7" height="7" patternUnits="userSpaceOnUse">
+      <circle cx="1.6" cy="1.6" r="1.1" fill="#211711" opacity=".55"/>
+    </pattern>
+    <pattern id="dotLight" width="6" height="6" patternUnits="userSpaceOnUse">
+      <circle cx="1.5" cy="1.5" r="1" fill="#f3e7cf" opacity=".38"/>
+    </pattern>
+    <pattern id="hatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(35)">
+      <line x1="0" y1="0" x2="0" y2="8" stroke="#211711" stroke-width="1.5" opacity=".36"/>
+    </pattern>
+    <clipPath id="candyClip">
+      <ellipse cx="100" cy="106" rx="43" ry="35"/>
+    </clipPath>
+  </defs>
+</svg>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <button class="brand" id="brandHome" type="button" aria-label="回到血糖探案封面">
+      <span class="brand-seal" aria-hidden="true">探</span>
+      <span class="brand-copy">
+        <span class="brand-name">血糖探案</span>
+        <span class="brand-sub">互动档案</span>
+      </span>
+    </button>
+    <nav class="top-actions" aria-label="页面工具">
+      <button class="icon-btn" id="btnHandbookTop" type="button" aria-label="打开线索卡" title="线索卡">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5c2.5-.8 5-.8 8 .5 3-1.3 5.5-1.3 8-.5v13c-2.5-.8-5-.8-8 .5-3-1.3-5.5-1.3-8-.5z"/><path d="M12 6v13"/></svg>
+        <span class="btn-label">线索卡</span>
+      </button>
+      <button class="icon-btn" id="btnPauseTop" type="button" aria-label="暂停探案" title="暂停" hidden>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="5" width="3.5" height="14" rx="1" fill="currentColor" stroke="none"/><rect x="13.5" y="5" width="3.5" height="14" rx="1" fill="currentColor" stroke="none"/></svg>
+        <span class="btn-label">暂停</span>
+      </button>
+      <button class="icon-btn" id="btnSoundTop" type="button" aria-label="关闭声音" title="声音">
+        <svg class="sound-on" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h3l4-4v14l-4-4H4z"/><path d="M15 9a4 4 0 0 1 0 6"/><path d="M18 6.5a8 8 0 0 1 0 11"/></svg>
+        <svg class="sound-off" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h3l4-4v14l-4-4H4z"/><path d="m16 9 5 6m0-6-5 6"/></svg>
+      </button>
+    </nav>
+  </div>
+</header>
+
+<main class="app-main">
+
+  <!-- 封面 -->
+  <section class="view view-home" id="viewHome" data-view="home">
+    <div class="sheet home-sheet">
+      <div class="sheet-meta">
+        <span class="meta-code">CASE FILE / 01</span>
+        <span class="meta-series">慢性病探案 <i>·</i> 糖尿病日常误区</span>
+        <span class="meta-mode">30 秒互动篇</span>
+      </div>
+
+      <figure class="poster-frame">
+        <div class="poster-crop">
+          <img class="poster-img" src="__POSTER_SRC__" alt="旧报纸侦探漫画：医生侦探拿着放大镜，周围是食物与药盒的照片，标题写着“高血糖居民怎么会诱发低血糖？”" width="1280" height="602" fetchpriority="high">
+        </div>
+        <figcaption class="poster-strip">
+          <span class="poster-strip-label">本案名单</span>
+          <span class="cast-list" aria-label="五类目标">
+            <span><i class="dot dot--bad"></i>甜品</span>
+            <span><i class="dot dot--bad"></i>糖果</span>
+            <span><i class="dot dot--good"></i>蔬菜</span>
+            <span><i class="dot dot--good"></i>水果</span>
+            <span><i class="dot dot--good"></i>医生</span>
+          </span>
+          <span class="poster-strip-hint">先分清，再出手</span>
+        </figcaption>
+      </figure>
+
+      <div class="home-grid">
+        <div class="home-brief">
+          <p class="eyebrow">探案简报</p>
+          <h1>只敲<span class="hl-red">快糖刺客</span>，<br>别误伤<span class="hl-green">稳糖帮手</span>。</h1>
+          <p class="home-lede">甜品、糖果冒头就敲；蔬菜、水果、医生冒头就放过。敲错一题再接着查，答题时计时暂停。</p>
+          <ul class="rule-list" role="list">
+            <li><span class="rule-mark rule-mark--bad">敲</span><span class="rule-copy"><strong>甜品 / 糖果</strong><em>快糖刺客，敲中得 10 分</em></span></li>
+            <li><span class="rule-mark rule-mark--good">放</span><span class="rule-copy"><strong>蔬菜 / 水果 / 医生</strong><em>稳糖帮手，误敲就答题</em></span></li>
+            <li><span class="rule-mark rule-mark--quiz">答</span><span class="rule-copy"><strong>误伤之后</strong><em>答完一题再继续，不计时</em></span></li>
+          </ul>
+        </div>
+        <aside class="start-panel">
+          <div class="best-row"><span>个人最佳</span><strong id="bestScoreHome">—</strong></div>
+          <button class="btn btn--primary" id="btnStart" type="button">开始探案<span class="btn-meta">30 秒</span></button>
+          <button class="btn btn--ghost" id="btnQuizMode" type="button">先做 12 道题</button>
+          <button class="link-btn" id="btnHandbookHome" type="button">先翻线索卡</button>
+          <p class="start-note">一局 30 秒。敲错不会出局，只会多答一题。</p>
+        </aside>
+      </div>
+
+      <footer class="sheet-foot">
+        <span>资料参考：NHS · CDC · 中国 2 型糖尿病防治指南</span>
+        <span>科普不替代诊疗，用药请遵医嘱</span>
+      </footer>
+    </div>
+  </section>
+
+  <!-- 游戏 -->
+  <section class="view view-game" id="viewGame" data-view="game" hidden>
+    <div class="game-wrap">
+      <div class="hud" aria-label="本局数据">
+        <div class="hud-stat">
+          <span class="hud-label">查获得分</span>
+          <div class="hud-value"><strong id="hudScore">000</strong><span class="hud-unit">分</span></div>
+        </div>
+        <div class="hud-stat hud-stat--time">
+          <span class="hud-label">剩余时间</span>
+          <div class="hud-value"><strong id="hudTimer">30</strong><span class="hud-unit">秒</span></div>
+          <div class="timebar"><i id="timeBar"></i></div>
+        </div>
+        <div class="hud-stat">
+          <span class="hud-label">连击</span>
+          <div class="hud-value"><strong id="hudCombo">×0</strong><span class="hud-unit">次</span></div>
+        </div>
+      </div>
+
+      <div class="game-layout">
+        <div class="board-column">
+          <div class="board-stage">
+            <div class="board" id="board" aria-label="血糖探案九宫格"></div>
+            <div class="board-overlay" id="gameOverlay" hidden></div>
+          </div>
+          <div class="board-foot">
+            <span class="foot-rule foot-rule--bad"><i></i>敲：甜品、糖果</span>
+            <span class="foot-rule foot-rule--good"><i></i>放：蔬菜、水果、医生</span>
+            <span class="foot-rule foot-rule--hint">数字键 1–9 也能敲</span>
+          </div>
+        </div>
+
+        <aside class="side-dossier">
+          <p class="eyebrow">探案守则</p>
+          <ol class="dossier-list">
+            <li><span class="num">01</span><p><strong>只敲快糖刺客</strong><br>甜品、糖果，敲中得 10 分。</p></li>
+            <li><span class="num">02</span><p><strong>放过稳糖帮手</strong><br>蔬菜、水果、医生，误敲就答题。</p></li>
+            <li><span class="num">03</span><p><strong>别让快糖漏网</strong><br>漏掉会断连击，但不扣分。</p></li>
+          </ol>
+          <div class="dossier-note">
+            <p class="eyebrow">现场笔记</p>
+            <p>高血糖的人也会低血糖。药量、饭量和运动量对不上时，尤其要小心。</p>
+          </div>
+          <div class="dossier-stamp" aria-hidden="true">按错<small>要答题</small></div>
+        </aside>
+      </div>
+      <p class="sr-only" id="live" aria-live="polite"></p>
+    </div>
+  </section>
+
+  <!-- 结算 -->
+  <section class="view view-result" id="viewResult" data-view="result" hidden>
+    <div class="sheet result-sheet">
+      <div class="sheet-meta">
+        <span class="meta-code">CASE CLOSED</span>
+        <span class="meta-series">结案报告 <i>·</i> 血糖探案</span>
+        <span class="meta-mode">互动篇 / 01</span>
+      </div>
+
+      <div class="result-head">
+        <div>
+          <p class="eyebrow">探案结果</p>
+          <h2 class="result-title">血糖探案 · <span id="resultRank">见习探员</span></h2>
+          <p class="result-sub" id="resultSub"></p>
+        </div>
+        <div class="seal seal--result" aria-hidden="true">结案</div>
+      </div>
+
+      <div class="result-grid">
+        <div class="result-main">
+          <div class="result-score-row">
+            <span class="score-label">查获得分</span>
+            <strong id="resultScore">000</strong>
+            <span class="record-stamp" id="resultRecord" hidden>新纪录</span>
+          </div>
+          <div class="stat-grid" id="resultStats"></div>
+
+          <section class="conclusion">
+            <p class="eyebrow">本案结论</p>
+            <blockquote>高血糖的人，也会低血糖。</blockquote>
+            <p>用胰岛素或部分降糖药时，吃得太少、动得太多、饮酒或药量不合适，都可能让血糖降过头。甜品、糖果升糖快，要少碰；蔬菜、整果和按医嘱用药，才是稳糖的帮手。</p>
+          </section>
+
+          <section class="review-section">
+            <div class="section-head">
+              <p class="eyebrow">本轮答题回顾</p>
+              <span id="reviewCount"></span>
+            </div>
+            <div class="review-list" id="resultReview"></div>
+          </section>
+
+          <div class="result-actions">
+            <button class="btn btn--primary" id="btnReplay" type="button">再来一局</button>
+            <button class="btn btn--ghost" id="btnQuizFromResult" type="button">12 题自测</button>
+            <button class="link-btn" id="btnHomeFromResult" type="button">回到封面</button>
+          </div>
+        </div>
+
+        <aside class="share-panel">
+          <p class="eyebrow">转发线索</p>
+          <div class="qr-frame" id="resultQr"></div>
+          <p class="qr-caption">扫码，换个人来探案。</p>
+          <button class="btn btn--ink btn--small" id="btnCopy" type="button">复制链接</button>
+          <p class="qr-url" id="resultUrl"></p>
+          <a class="link-btn" href="./handbook.html" target="_blank" rel="noopener">打开完整探案手册</a>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- 12 题自测 -->
+  <section class="view view-quiz" id="viewQuiz" data-view="quiz" hidden>
+    <div class="sheet quiz-sheet">
+      <div class="sheet-meta">
+        <span class="meta-code">WRITTEN TEST</span>
+        <span class="meta-series">探员笔试 <i>·</i> 12 题自测</span>
+        <span class="meta-mode">不赶时间</span>
+      </div>
+      <div class="quiz-head">
+        <div>
+          <p class="eyebrow">血糖探案 · 笔试</p>
+          <h2>把线索一条条对上。</h2>
+        </div>
+        <div class="quiz-progress-wrap" aria-live="polite">
+          <span id="quizProgressText">1 / 12</span>
+          <div class="quiz-progress"><i id="quizProgressBar"></i></div>
+        </div>
+      </div>
+      <p class="quiz-hint">答完一题立刻看解析。顺序每轮打乱，答错不丢人，记住才算数。</p>
+      <div class="quiz-body" id="quizBody"></div>
+      <div class="quiz-footer"><button class="link-btn" id="btnQuizExit" type="button">退出笔试</button></div>
+    </div>
+  </section>
+
+  <!-- 笔试结果 -->
+  <section class="view view-quiz-result" id="viewQuizResult" data-view="quiz-result" hidden>
+    <div class="sheet quiz-sheet">
+      <div class="sheet-meta">
+        <span class="meta-code">WRITTEN TEST / RESULT</span>
+        <span class="meta-series">探员笔试 <i>·</i> 结果</span>
+        <span class="meta-mode">12 题</span>
+      </div>
+      <p class="eyebrow">笔试结束</p>
+      <h2 class="quiz-result-title" id="quizResultTitle">笔试通过</h2>
+      <div class="quiz-result-score"><strong id="quizResultScore">0</strong><span>/ 12</span></div>
+      <p class="quiz-result-note" id="quizResultNote"></p>
+      <div class="review-list" id="quizResultReview"></div>
+      <div class="result-actions">
+        <button class="btn btn--primary" id="btnQuizAgain" type="button">再测一轮</button>
+        <button class="btn btn--ghost" id="btnQuizToGame" type="button">去现场探案</button>
+        <button class="link-btn" id="btnQuizHome" type="button">回到封面</button>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- 弹窗 -->
+<div class="modal" id="modal" hidden>
+  <div class="modal-backdrop" id="modalBackdrop"></div>
+  <div class="modal-scroll">
+    <div class="modal-sheet" id="modalSheet" role="dialog" aria-modal="true"></div>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<div class="cursor" id="cursor" aria-hidden="true"></div>
+
+<template id="tplHandbook">
+  <div class="handbook">
+    <header class="handbook-head">
+      <p class="eyebrow">FIELD NOTES / 线索卡</p>
+      <h2 id="modalTitle">先分清，再出手。</h2>
+      <p class="handbook-dek">游戏把餐桌上的选择画成了五类目标。现实里不用非黑即白，关键是份量、搭配和用药对得上。</p>
+    </header>
+    <div class="clue-grid">
+      <article class="clue">
+        <span class="clue-no">01</span>
+        <h3>高血糖的人，也会低血糖</h3>
+        <p>用胰岛素或磺脲类等降糖药的人，如果药量、进食量和运动量对不上，或空腹喝酒，血糖可能降过头。没有糖尿病的人发生低血糖比较少见。</p>
+      </article>
+      <article class="clue">
+        <span class="clue-no">02</span>
+        <h3>快糖刺客</h3>
+        <p>甜品、糖果、含糖饮料升糖快，容易让血糖先冲高。平时要少碰；真吃，算进全天碳水，并和正餐搭配。别自己加减药。</p>
+      </article>
+      <article class="clue">
+        <span class="clue-no">03</span>
+        <h3>稳糖帮手</h3>
+        <p>非淀粉类蔬菜可以占餐盘一半。完整水果保留纤维，比果汁稳，但也要算份量。用哪种药、用多少，和医生一起定。</p>
+      </article>
+      <article class="clue">
+        <span class="clue-no">04</span>
+        <h3>认出低血糖</h3>
+        <p>心慌、手抖、出冷汗、头晕、视物模糊、突然很饿，都可能是信号。糖友血糖低于 3.9 mmol/L 就要处理。</p>
+      </article>
+      <article class="clue">
+        <span class="clue-no">05</span>
+        <h3>15-15 原则</h3>
+        <p>清醒、能吞咽时，吃 15 克快吸收碳水，比如糖块、葡萄糖片或含糖饮料；15 分钟后复测，还低就再来一次。巧克力、蛋糕脂肪多，升糖慢，不是首选。</p>
+      </article>
+      <article class="clue">
+        <span class="clue-no">06</span>
+        <h3>意识不清，别硬灌</h3>
+        <p>患者意识不清时，不要喂水喂糖，可能呛咳窒息。让他侧卧，立刻呼叫急救；有胰高血糖素且会用，按急救指导使用。</p>
+      </article>
+    </div>
+    <div class="handbook-note">
+      <p><strong>游戏做了简化：</strong>不是所有糖友都得和甜食、水果绝缘，份量、搭配和用药匹配才是关键。科普不替代医生诊疗。</p>
+    </div>
+    <div class="handbook-refs">
+      <p class="eyebrow">资料卡</p>
+      <ul>
+        <li><a href="https://www.nhs.uk/conditions/low-blood-sugar-hypoglycaemia/" target="_blank" rel="noopener">NHS · Low blood sugar (hypoglycaemia)</a></li>
+        <li><a href="https://www.cdc.gov/diabetes/treatment/treatment-low-blood-sugar-hypoglycemia.html" target="_blank" rel="noopener">CDC · Treatment of Low Blood Sugar</a></li>
+        <li><a href="https://www.cdc.gov/diabetes/healthy-eating/diabetes-meal-planning.html" target="_blank" rel="noopener">CDC · Diabetes Meal Planning</a></li>
+        <li><a href="https://www.who.int/news-room/fact-sheets/detail/healthy-diet" target="_blank" rel="noopener">WHO · Healthy diet</a></li>
+      </ul>
+      <p class="refs-small">中国 2 型糖尿病防治指南（2020 年版） · 美国糖尿病协会（ADA）低血糖照护建议</p>
+    </div>
+    <div class="handbook-foot">
+      <a class="btn btn--ink btn--small" href="./handbook.html" target="_blank" rel="noopener">打开完整题解手册</a>
+      <button class="btn btn--ghost btn--small modal-close-btn" type="button" data-close-modal>接着探案</button>
+    </div>
+  </div>
+</template>
+
+<script>
+/*__QR_LIB__*/
+</script>
+<script>
+/*__APP_JS__*/
+</script>
+</body>
+</html>
