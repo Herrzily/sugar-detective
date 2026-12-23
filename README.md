@@ -8,7 +8,17 @@
 
 **配套手册：** <https://herrzily.github.io/sugar-detective/handbook.html>
 
+**制作手记：** <https://herrzily.github.io/sugar-detective/making-of.html>
+
 ---
+
+## 制作思路（摘要）
+
+完整过程见[制作手记](https://herrzily.github.io/sugar-detective/making-of.html)。这里先记下三个关键取舍：
+
+- 你发来的链接是 Scratch《打地鼠》游戏制作教程，主题来自你附的海报。我取教程的骨架（随机出现、点击、计分、30 秒），把木锤换成海报里的放大镜，把地鼠换成甜品、糖果、蔬菜、水果、医生。
+- 规则先拍板：只敲甜品、糖果；蔬菜、水果、医生是稳糖帮手；误敲要答题并暂停计时。答题不罚时、不出局，题目按误敲的类别优先抽取，12 道题的答案分布为 A 2 / B 3 / C 4 / D 3。
+- 视觉按 Guizang 的编辑部语法来做：纸黄、墨黑、旧红，绿色只给「稳糖帮手」；目标插画和光标用 SVG 重画，海报底部生成错乱的标签裁掉。手册和制作手记直接用 guizang-page-skill 渲染。
 
 ## 玩法
 
@@ -25,10 +35,12 @@
 |---|---|
 | `index.html` | 游戏本体。单文件，图片、字体、二维码库、脚本全部内嵌，可离线打开。 |
 | `handbook.html` | 用歸藏 Page 排版的配套题解手册（杂志风 / 牛皮纸主题，字体已内嵌）。 |
+| `making-of.html` | 用歸藏 Page 排版的制作手记（杂志风 / 墨水经典主题），记录规则、视觉、去 AI 味和测试过程。 |
 | `endcard-1920x1080.png` | 16:9 片尾二维码卡。 |
 | `endcard-1280x720.png` | 同一张卡的小尺寸版本，也用作 `og:image`。 |
 | `assets/poster-crop.jpg` | 用户提供的《慢性病探案》海报，裁掉了底部误生成的字样。 |
 | `assets/qr-game.png` | 指向在线游戏的二维码。 |
+| `assets/making-of/` | 制作手记里的运行截图和片尾卡图。 |
 | `src/` | 游戏源码：模板、样式、逻辑、目标插画 SVG、二维码库、片尾卡模板。 |
 | `tools/` | 构建、手册渲染和浏览器自动化测试脚本。 |
 
@@ -51,7 +63,11 @@ node tools/build.mjs
 node "C:/Users/Hezil/.dsh/profiles/desktop/node_modules/dsh-guizang-design/skills/guizang-page-skill/scripts/render.mjs" handbook.md handbook.annotations.json handbook.html --style magazine --theme kraft-paper --embed
 node tools/postprocess-handbook.mjs
 
-# 3) 片尾卡
+# 3) 制作手记
+node "C:/Users/Hezil/.dsh/profiles/desktop/node_modules/dsh-guizang-design/skills/guizang-page-skill/scripts/render.mjs" making-of.md making-of.annotations.json making-of.html --style magazine --theme ink-classic --embed
+node tools/postprocess-handbook.mjs making-of.html "《血糖探案》制作手记：从一条打地鼠教程和一张旧报纸海报出发，记录规则取舍、视觉转译、去 AI 味和上线测试过程。"
+
+# 4) 片尾卡
 node tools/endcard-shot.mjs
 ```
 

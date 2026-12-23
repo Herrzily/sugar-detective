@@ -290,6 +290,9 @@ body[data-sound="on"] .sound-off,body[data-sound="off"] .sound-on{display:none}
   margin-top:clamp(26px,3.2vw,42px);padding-top:13px;border-top:1px solid rgba(41,28,15,.3);
   font-family:var(--font-sans);font-size:.67rem;line-height:1.6;color:var(--ink-3);letter-spacing:.02em;
 }
+.sheet-foot a{color:var(--ink-2);font-weight:700;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
+.sheet-foot a:hover{color:var(--red)}
+.sheet-foot-links{display:inline-flex;flex-wrap:wrap;gap:5px 14px;align-items:center}
 
 /* ---------- game: HUD ---------- */
 .game-wrap{width:min(1040px,100%);margin:0 auto;padding:2px clamp(12px,2.2vw,24px) 0}
@@ -904,6 +907,10 @@ body[data-sound="on"] .sound-off,body[data-sound="off"] .sound-on{display:none}
 
       <footer class="sheet-foot">
         <span>资料参考：NHS · CDC · 中国 2 型糖尿病防治指南</span>
+        <span class="sheet-foot-links">
+          <a href="./handbook.html" target="_blank" rel="noopener">题解手册</a>
+          <a href="./making-of.html" target="_blank" rel="noopener">制作手记</a>
+        </span>
         <span>科普不替代诊疗，用药请遵医嘱</span>
       </footer>
     </div>
